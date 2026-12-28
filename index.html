@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="SignalLab — персональна панель повідомлень">
+  <title>SignalLab — Панель повідомлень</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><b>SignalLab</b><small>MESSAGE CENTER</small></div></div>
+      <nav>
+        <a class="nav-item active" href="#dashboard">▦ <span>Огляд</span></a>
+        <a class="nav-item" href="#history">☷ <span>Історія</span></a>
+        <a class="nav-item" href="#settings">⚙ <span>Налаштування</span></a>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> Локальний режим<br><small>Дані зберігаються у цьому браузері</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">РОБОЧИЙ ПРОСТІР</div><h1>Панель повідомлень</h1></div>
+        <div class="top-actions"><span class="status"><i></i> Готово до роботи</span><button class="icon-btn" id="exportBtn" title="Експорт даних">⇩</button></div>
+      </header>
+
+      <section id="dashboard">
+        <div class="welcome">
+          <div><div class="eyebrow light">ТВІЙ ІНФОРМАЦІЙНИЙ ЦЕНТР</div><h2>Усі повідомлення<br>в одному місці.</h2><p>Додавай записи, переглядай історію та керуй своїми нотатками.</p></div>
+          <div class="welcome-art">✉</div>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card"><span>Усього записів</span><strong id="totalCount">0</strong><small>У цій панелі</small></article>
+          <article class="stat-card"><span>За сьогодні</span><strong id="todayCount">0</strong><small>Нові записи</small></article>
+          <article class="stat-card"><span>Останній запис</span><strong class="last-time" id="lastTime">—</strong><small>Дата та час</small></article>
+        </div>
+
+        <section class="panel add-panel">
+          <div class="section-heading"><div><div class="eyebrow">НОВИЙ ЗАПИС</div><h3>Додати повідомлення</h3></div><span class="plus">＋</span></div>
+          <form id="messageForm">
+            <label>Назва або тема<input id="subject" maxlength="80" placeholder="Наприклад: Нагадування" required></label>
+            <label>Текст повідомлення<textarea id="body" rows="3" maxlength="1000" placeholder="Введи текст повідомлення..." required></textarea></label>
+            <div class="form-row"><label>Категорія<select id="category"><option>Загальне</option><option>Навчання</option><option>Особисте</option><option>Інше</option></select></label><button class="primary-btn" type="submit">＋ Додати запис</button></div>
+          </form>
+        </section>
+
+        <section class="panel" id="history">
+          <div class="section-heading"><div><div class="eyebrow">ОСТАННЯ АКТИВНІСТЬ</div><h3>Історія повідомлень</h3></div><button class="text-btn" id="clearBtn">Очистити історію</button></div>
+          <div id="messageList" class="message-list"><div class="empty"><div>✉</div><b>Поки немає повідомлень</b><span>Додай перший запис у форму вище.</span></div></div>
+        </section>
+
+        <section class="panel settings-panel" id="settings">
+          <div class="section-heading"><div><div class="eyebrow">ПЕРСОНАЛІЗАЦІЯ</div><h3>Налаштування</h3></div></div>
+          <div class="setting-row"><div><b>Звукове сповіщення</b><small>Вмикати звук під час додавання запису</small></div><label class="switch"><input id="soundToggle" type="checkbox"><span></span></label></div>
+          <div class="setting-row"><div><b>Зберігання даних</b><small>Записи зберігаються локально в цьому браузері. Вони не синхронізуються між пристроями.</small></div><span class="local-tag">LOCAL</span></div>
+        </section>
+        <footer>SignalLab · Інформаційна панель · Демоверсія</footer>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
